@@ -19,6 +19,7 @@
     "baseUrl": ".", 
     "paths": {
       "core/*": ["packages/core/src/*"],
+      "core": ["packages/core/src/index.ts"],
       "domain/*": ["packages/domain/src/*"],
       "data/*": ["packages/data/src/*"],
       "uxui/*": ["packages/uxui/src/*"]
