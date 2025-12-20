@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "jsx": "react-jsx", 
+    "paths": {
+      "domain": ["packages/domain/src"],
+      "domain/*": ["packages/domain/src/*"],
+
+      "core": ["packages/core/src"],
+      "core/*": ["packages/core/src/*"],
+
+      "data": ["packages/data/src"],
+      "data/*": ["packages/data/src/*"],
+
+      "uxui": ["packages/uxui/src"],
+      "uxui/*": ["packages/uxui/src/*"]
+    }
+  }
+}

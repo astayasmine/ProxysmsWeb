@@ -1,0 +1,1 @@
+export type MessageStatus = "SENDING" | "SENT" | "FAILED" | "DELIVERED" | "RECEIVED";

@@ -1,0 +1,25 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.3.6",
+    "@mui/material": "^7.3.6",
+    "data": "workspace:*",
+    "domain": "workspace:*",
+    "firebase": "^12.6.0",
+    "uxui": "workspace:*"
+  },
+  "devDependencies": {
+    "next-transpile-modules": "^10.0.1"
+  }
+}
