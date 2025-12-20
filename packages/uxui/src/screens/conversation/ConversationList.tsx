@@ -1,7 +1,8 @@
 "use client";
 
 import { useContainer } from "core";
-import { ConversationListHook, ConversationCard } from "uxui"; 
+import { ConversationListHook } from "../conversation/ConversationListHook"; 
+import { ConversationCard } from "../../components/conversation/ConversationCard"; 
 import { useRouter } from "next/navigation";
 
 export function ConversationList() {

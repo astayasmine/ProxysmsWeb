@@ -3,13 +3,10 @@
 import { Box } from "@mui/material";
 import { useEffect, useRef } from "react";
 import { useContainer } from "core";
-import type { ConversationDetailHook } from "../../../../uxui";
+import type { ConversationDetailHook } from "../conversationDetail/ConversationDetailHook";
 
-import {
-  ConversationDetailTopBar,
-  MessageList,
-} from "../../../../uxui";
-
+import { ConversationDetailTopBar } from "../../components/conversationDetail/ConversationDetailTopBar";
+import {  MessageList,} from "../../components/conversationDetail/MessageList";
 import { useParams, useSearchParams } from "next/navigation";
 import { getAvatarColor } from "../../components/conversation/avatar";
 
