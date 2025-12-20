@@ -1,3 +1,4 @@
+"use client";
 export function getAvatarColor(seed: string): string {
 const colors = [
     "#9C27B0",

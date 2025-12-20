@@ -1,3 +1,4 @@
+"use client";
 import { ConversationUseCaseImpl } from "../../packages/domain/src/usecases/ConversationUseCaseImpl";
 import { MessageUseCaseImpl } from "../../packages/domain/src/usecases/MessageUseCaseImpl";
 import { MessageGetAllRepositoryImpl } from "data";
