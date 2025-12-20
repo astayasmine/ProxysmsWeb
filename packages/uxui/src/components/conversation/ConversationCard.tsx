@@ -11,7 +11,7 @@ import {
 } from "@mui/material";
 import MessageIcon from "@mui/icons-material/Message";
 import type { Conversation } from "core";
-import { getAvatarColor } from "uxui";
+import { getAvatarColor } from "./avatar";
 
 interface Props {
   conversations: Conversation[];

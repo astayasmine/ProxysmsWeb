@@ -11,7 +11,7 @@ import {
 } from "../../../../uxui";
 
 import { useParams, useSearchParams } from "next/navigation";
-import { getAvatarColor } from "uxui";
+import { getAvatarColor } from "../../components/conversation/avatar";
 
 export function ConversationDetail() {
   const params = useParams();
