@@ -6,6 +6,5 @@ export type { MessageGetAllRepository } from "./base/repositories/messages/Messa
 export type { ConversationUseCase } from "./base/usecases/ConversationUseCase";
 export type { MessageUseCase } from "./base/usecases/MessageUseCase";
 
-export type { Injector } from "./base/interface/ Injector";
 export  { ContainerContext, useContainer, ContainerProvider } from "./ui/context/ContainerContext";
 
