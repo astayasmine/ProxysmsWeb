@@ -1,3 +1,4 @@
+/*"use client";
 
 import { createContext, useContext, type ReactNode } from "react";
 
@@ -7,6 +8,16 @@ export interface Injector {
 
 export const ContainerContext = createContext<Injector | null>(null);
 
+interface ContainerProviderProps {
+  children: ReactNode;
+  injector: Injector;
+}
+
+export const ContainerProvider = ({ children, injector }: ContainerProviderProps) => (
+  <ContainerContext.Provider value={injector}>
+    {children}
+  </ContainerContext.Provider>
+);
 
 export const useContainer = (): Injector => {
   const context = useContext(ContainerContext);
@@ -15,4 +26,4 @@ export const useContainer = (): Injector => {
   }
   return context;
 };
-
+*/

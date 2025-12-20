@@ -1,6 +1,6 @@
 "use client"; 
 
-import { ContainerProvider } from "./di/ContainerProvider";
+import { ContainerProvider } from "core";
 import { container } from "./di/container";
 
 export default function NotFound() {

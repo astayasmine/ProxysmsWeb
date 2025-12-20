@@ -1,4 +1,4 @@
-"use client";
+/*"use client";
 
 import { createContext, useContext, type ReactNode } from "react";
 
@@ -26,3 +26,4 @@ export const useContainer = (): Injector => {
   }
   return context;
 };
+*/
