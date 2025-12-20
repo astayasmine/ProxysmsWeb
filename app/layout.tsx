@@ -1,5 +1,5 @@
 "use client";
-import { ContainerProvider } from "core";
+import { ContainerProvider } from "./di/ContainerProvider";
 import { container } from "./di/container";
 import ConversationLayout from "./conversations/ConversationLayout"; 
 import "./globals.css";

@@ -6,17 +6,6 @@ export interface Injector {
 
 export const ContainerContext = createContext<Injector | null>(null);
 
-interface ContainerProviderProps {
-  children: ReactNode;
-  injector: Injector;
-}
-export const ContainerProvider = ({ children, injector }: ContainerProviderProps) => {
-  return (
-    <ContainerContext.Provider value={injector}>
-      {children}
-    </ContainerContext.Provider>
-  );
-};
 
 export const useContainer = (): Injector => {
   const context = useContext(ContainerContext);

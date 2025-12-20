@@ -19,6 +19,7 @@ export function ConversationList() {
         const params = new URLSearchParams();
       
         if (conv.nameOrNumber) params.set("name", conv.nameOrNumber); 
+    
         router.push(`/conversations/${conv.id}?${params.toString()}`);
       }}
     />
