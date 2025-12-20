@@ -1,4 +1,4 @@
-"use client";
+
 import { createContext, useContext, type ReactNode } from "react";
 
 export interface Injector {
