@@ -1,20 +1,19 @@
-"use client";
+"use client"; 
 
-import { ContainerProvider } from "core";
-import { container } from "./di/container";
-import "./globals.css";
+import ClientProvider from "./ClientProvider";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr">
       <body>
-        <ContainerProvider injector={container}>
+        <ClientProvider>
           {children}
-        </ContainerProvider>
+        </ClientProvider>
       </body>
     </html>
   );
 }
+
 
 
 
