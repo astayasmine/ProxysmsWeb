@@ -1,4 +1,4 @@
-"use client";
+/*"use client";
 
 import { AppBar, Toolbar, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
@@ -34,10 +34,10 @@ export default function ConversationLayout({ children }: Props) {
       </div>
     </div>
   );
-}
+}*/
 
 
-/*"use client";
+"use client";
 import { AppBar, Toolbar, Typography } from "@mui/material";
 import { ConversationList } from "uxui";
 import { useEffect, useState } from "react"; 
@@ -63,8 +63,8 @@ export default function ConversationLayout({ children }: Props) {
 
       <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
         <div style={{ width: 400, borderRight: "1px solid #444", overflowY: "auto", display: "flex", flexDirection: "column" }}>
-          {isClient ? <ConversationList /> : <div style={{ padding: 16, color: '#666' }}>Chargement de la liste...</div>} {/* 👈 Modifié ici *///}
-       /* </div>
+          {isClient ? <ConversationList /> : <div style={{ padding: 16, color: '#666' }}>Chargement de la liste...</div>} {/* 👈 Modifié ici */}
+        </div>
 
         <div style={{ flex: 1, backgroundColor: "#000", overflow: "hidden", display: "flex", flexDirection: "column" }}>
           {children}
@@ -73,4 +73,3 @@ export default function ConversationLayout({ children }: Props) {
     </div>
   );
 }
-*/
