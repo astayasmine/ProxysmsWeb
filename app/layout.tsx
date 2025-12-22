@@ -1,5 +1,3 @@
-"use client"; 
-
 import ClientProvider from "./ClientProvider";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
