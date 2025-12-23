@@ -2,6 +2,7 @@
 import { ConversationUseCaseImpl } from "../../packages/domain/src/usecases/ConversationUseCaseImpl";
 import { MessageUseCaseImpl } from "../../packages/domain/src/usecases/MessageUseCaseImpl";
 import { MessageGetAllRepositoryImpl } from "data";
+import { MessageSendRepositoryImpl } from "data";
 import { ConversationGetAllRepositoryImpl } from "data";
 import { ConversationListHook } from "uxui";
 import { ConversationDetailHook } from "uxui";
@@ -9,7 +10,6 @@ import type { Database } from "firebase/database";
 import { getDatabase } from "firebase/database";
 import { firebaseApp } from "../firebaseApp";
 import { env } from "../config/env";
-
 
 interface Injector {
   register<T>(token: string, factory: () => T, options?: { singleton?: boolean }): void;
@@ -77,6 +77,12 @@ container.register(
 );
 
 container.register(
+  "messageSendRepository",
+  () => new MessageSendRepositoryImpl(),
+  { singleton: true }
+);
+
+container.register(
   "conversationUseCase",
   () =>
     new ConversationUseCaseImpl({
@@ -90,6 +96,7 @@ container.register(
   () =>
     new MessageUseCaseImpl({
       messageGetAllRepo: container.resolve("messageGetAllRepository"),
+      messageSendRepo: container.resolve("messageSendRepository"),
     }),
   { singleton: true }
 );

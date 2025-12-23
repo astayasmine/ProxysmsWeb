@@ -17,9 +17,9 @@ export function ConversationList() {
       conversations={conversations}
       onSelectConversation={(conv) => {
         const params = new URLSearchParams();
-      
         if (conv.nameOrNumber) params.set("name", conv.nameOrNumber); 
-    
+        if (conv.address) params.set("address", conv.address); 
+  
         router.push(`/conversations/${conv.id}?${params.toString()}`);
       }}
     />

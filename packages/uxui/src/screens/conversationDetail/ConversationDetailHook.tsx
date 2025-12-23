@@ -1,5 +1,7 @@
-import type { Message, MessageUseCase } from "core";
-import { useEffect, useState } from "react";
+"use client";
+
+import { useState, useEffect } from "react";
+import type { MessageUseCase, Message } from "core";
 
 export class ConversationDetailHook {
   private messageUseCase: MessageUseCase;
@@ -8,32 +10,47 @@ export class ConversationDetailHook {
     this.messageUseCase = messageUseCase;
   }
 
-  useConversationDetail(conversationId: string, participantName?: string, address?: string) {
+  useConversationDetail(threadId: string, participantName?: string, address?: string) {
     const [messages, setMessages] = useState<Message[]>([]);
     const [loading, setLoading] = useState(true);
-    const [name, setName] = useState(participantName || "");
 
     useEffect(() => {
-      if (!conversationId) return;
+      if (!threadId) return;
 
-      setName(participantName || address || "");
       setLoading(true);
 
-      // Récupère tous les messages via MessageUseCase
-      const unsubscribe = this.messageUseCase.getAllMessages(
-        conversationId,
-        (newMessages) => {
-          setMessages(newMessages);
-          setLoading(false);
-        }
-      );
+      const unsubscribe = this.messageUseCase.getAllMessages(threadId, (msgs: Message[]) => {
+        setMessages(msgs); 
+        setLoading(false);
+      });
 
       return () => unsubscribe();
-    }, [conversationId, participantName, address]);
+    }, [threadId]);
 
-    return { messages, loading, participantName: name };
+    const sendMessage = async (text: string) => {
+      if (!threadId || !text.trim()) return;
+
+      const tempMessage: Message = {
+        id: `temp-${Date.now()}`,
+        threadId,
+        body: text,
+        type: 2,
+        status: "SENDING",
+        date: Date.now(),
+        read: false,
+        address: address,
+        contactName: participantName || "",
+      };
+      setMessages((prev) => [...prev, tempMessage]);
+
+      await this.messageUseCase.sendMessage(address || "", text);
+    };
+
+    return { messages, loading, sendMessage };
   }
 }
+
+
 
 
 

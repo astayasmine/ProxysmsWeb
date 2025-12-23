@@ -1,15 +1,20 @@
-import type { MessageUseCase, Message, MessageGetAllRepository } from "core";
+import type { MessageUseCase, Message, MessageGetAllRepository,MessageSendRepository } from "core";
 
 export class MessageUseCaseImpl implements MessageUseCase {
 
   private messageGetAllRepo: MessageGetAllRepository;
+  private messageSendRepo: MessageSendRepository;
+
 
   constructor({
-    messageGetAllRepo
+    messageGetAllRepo,
+    messageSendRepo
   }: {
     messageGetAllRepo: MessageGetAllRepository;
+    messageSendRepo: MessageSendRepository;
   }) {
     this.messageGetAllRepo = messageGetAllRepo;
+    this.messageSendRepo = messageSendRepo;
   }
 
   getAllMessages(
@@ -18,9 +23,13 @@ export class MessageUseCaseImpl implements MessageUseCase {
   ): () => void {
     return this.messageGetAllRepo.getAllMessages(threadId, (messages) => {
       const sorted = [...messages].sort(
-        (a, b) => b.date - a.date 
+        (a, b) => a.date - b.date 
       );
       callback(sorted);
     });
+  }
+  async sendMessage(address: string, body: string): Promise<void> {
+    if (!body.trim()) return; 
+    await this.messageSendRepo.sendMessage(address, body);
   }
 }
