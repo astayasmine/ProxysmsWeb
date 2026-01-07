@@ -1,3 +1,4 @@
+// (Limite d'erreur React pour l'interface utilisateur « introuvable »)
 "use client";
 
 import ClientProvider from "./ClientProvider";

@@ -6,6 +6,7 @@ import { MessageSendRepositoryImpl } from "data";
 import { ConversationGetAllRepositoryImpl } from "data";
 import { ConversationListHook } from "uxui";
 import { ConversationDetailHook } from "uxui";
+import { StartNewConversationHook } from "uxui";
 import type { Database } from "firebase/database";
 import { getDatabase } from "firebase/database";
 import { firebaseApp } from "../firebaseApp";
@@ -116,5 +117,11 @@ container.register(
     new ConversationDetailHook({
       messageUseCase: container.resolve("messageUseCase"),
     }),
+  { singleton: true }
+);
+
+container.register(
+  "startNewConversationHook",
+  () => new StartNewConversationHook(),
   { singleton: true }
 );

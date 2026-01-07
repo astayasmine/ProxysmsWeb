@@ -10,6 +10,8 @@ import {
   Button,
 } from "@mui/material";
 import MessageIcon from "@mui/icons-material/Message";
+import { useRouter } from "next/navigation";
+
 import type { Conversation } from "core";
 import { getAvatarColor } from "./avatar";
 
@@ -23,6 +25,7 @@ interface Props {
 }
 
 export function ConversationCard({ conversations, onSelectConversation }: Props) {
+  const router = useRouter();
   return (
     <Box sx={{ display: "flex", flexDirection: "column", height: "100%", backgroundColor: "#121212" }}>
       <Box sx={{ flex: 1, overflowY: "auto", p: 2 }}>
@@ -38,6 +41,7 @@ export function ConversationCard({ conversations, onSelectConversation }: Props)
             textTransform: "none",
             "&:hover": { backgroundColor: "#1565c0" },
           }}
+          onClick={() => router.push("/conversations/new")}
         >
           Démarrer une discussion
         </Button>
